@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>practica final</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}"/>
+</head>
+<body class="bg-purple-700 min-h-screen p-8">
+    <div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-lg">
+        <h1 class="text-3xl font-bold text-blue-600 mb-6">CRUD de Clientes</h1>
+        <form id="clienteForm" class="space-y-4 mb-6">
+            <div>
+                <label for="dni_ruc" class="block text-sm font-medium text-gray-700">DNI/RUC</label>
+                <input name="dni_ruc" id="dni_ruc" type="text" placeholder="DNI/RUC" class="mt-1 w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-400" required>
+            </div>
+            <div>
+                <label for="nombre" class="block text-sm font-medium text-gray-700">Nombre y Apellidos</label>
+                <input name="nombre" id="nombre" type="text" placeholder="Nombre y Apellidos" class="mt-1 w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-400" required>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label for="telefono" class="block text-sm font-medium text-gray-700">Teléfono</label>
+                    <input name="telefono" id="telefono" type="text" placeholder="Teléfono" class="mt-1 w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-400" required>
+                </div>
+                <div>
+                    <label for="correo" class="block text-sm font-medium text-gray-700">Correo</label>
+                    <input name="correo" id="correo" type="email" placeholder="Correo" class="mt-1 w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-400" required>
+                </div>
+            </div>
+            <div>
+                <label for="direccion" class="block text-sm font-medium text-gray-700">Dirección</label>
+                <input name="direccion" id="direccion" type="text" placeholder="Dirección" class="mt-1 w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-400" required>
+            </div>
+            <div>
+                <label for="estado" class="block text-sm font-medium text-gray-700">Estado</label>
+                <select name="estado" id="estado" class="mt-1 w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-400" required>
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                </select>
+            </div>
+            <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition font-semibold mb-2">Agregar Cliente</button>
+            <a href="/tabla" class="w-full block text-center bg-green-500 text-white py-2 rounded hover:bg-green-600 transition font-semibold">Ver Tabla de Clientes</a>
+        </form>
+        <!-- Tabla eliminada, solo formulario y botón para ver la tabla -->
+    </div>
+    <script src="{{ url_for('static', filename='js/form_cliente.js') }}"></script>
+</body>
+</html>
